@@ -1,0 +1,10 @@
+# Вариант с паролем: нужны MONGO_ADMIN_USER/PASS в .env. Запуск: docker compose -f docker-compose.auth.yml up -d
+services:
+  mongo:
+    image: mongo:7
+    container_name: mongo_lab15
+    ports: ["127.0.0.1:27017:27017"]
+    env_file: .env
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ADMIN_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ADMIN_PASS}
